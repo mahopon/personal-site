@@ -1,6 +1,7 @@
 {
 	"title": "Portfolio and technical blog",
 	"summary": "A personal portfolio and technical blog built with React and Vite.",
+	"codeURL": "https://github.com/mahopon/personal-site",
 	"tech": [
 		"React",
 		"TypeScript",

@@ -270,9 +270,35 @@ main > section {
 	color: #a3a3a3;
 }
 
+.project-detail-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+
 .project-detail-tech {
 	margin-bottom: 0.75rem;
 	font-size: 0.875rem;
+}
+
+.project-code-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-inline-start: auto;
+	padding: 0.625rem 1rem;
+	border: 1px solid #777;
+	border-radius: 0.5rem;
+	background: var(--site-bar-background);
+	color: #a3a3a3;
+	text-decoration: none;
+}
+
+.project-code-link:hover,
+.project-code-link:focus-visible {
+	border-color: currentColor;
+	color: #d4d4d4;
 }
 
 .project-figure {

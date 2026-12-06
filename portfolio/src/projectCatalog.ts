@@ -7,6 +7,7 @@ export interface ProjectScreenshot {
 interface ProjectMetadata {
 	title: string
 	summary: string
+	codeURL?: string
 	tech?: string[]
 	featured?: boolean
 	writeUp: string[]
