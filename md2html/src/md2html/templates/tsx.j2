@@ -1,0 +1,8 @@
+const body = {{ body | tojson }}
+const BlogPost = () => {
+  return (
+  <article dangerouslySetInnerHTML={ { __html: body } } />
+  );
+};
+
+export default BlogPost;

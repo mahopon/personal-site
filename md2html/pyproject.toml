@@ -1,0 +1,20 @@
+[project]
+name = "md2html"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mahopon", email = "tan.cy01@outlook.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1.6",
+    "markdown>=3.11.4",
+]
+
+[project.scripts]
+md2html = "md2html.main:main"
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"
