@@ -1,0 +1,119 @@
+name: Portfolio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: portfolio/pnpm-lock.yaml
+      - name: Install portfolio dependencies
+        working-directory: portfolio
+        run: pnpm install --frozen-lockfile
+      - name: Run portfolio checks
+        uses: ./.github/actions/portfolio-checks
+
+  build:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Convert MD to TSX
+        uses: docker://ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+        with:
+          args: ./build.sh
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: portfolio/pnpm-lock.yaml
+      - name: Install portfolio dependencies
+        working-directory: portfolio
+        run: pnpm install --frozen-lockfile
+      - name: Build portfolio
+        working-directory: portfolio
+        run: pnpm run build
+      - name: Upload portfolio build
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-dist
+          path: portfolio/dist
+          if-no-files-found: error
+          overwrite: true
+
+  push:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ROLE_ARN: ${{ secrets.ROLE_ARN }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+      IMAGE: site
+      ACCOUNT_ID: ${{ secrets.ACCOUNT_ID }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Download portfolio build
+        uses: actions/download-artifact@v5
+        with:
+          name: portfolio-dist
+          path: portfolio/dist
+      - name: Verify portfolio build
+        run: test -f portfolio/dist/index.html
+      - name: AWS Auth
+        uses: ./.github/actions/aws-auth
+        with:
+          role-arn: ${{ env.ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Login to ECR
+        run: |
+          REGISTRY="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+          aws ecr get-login-password --region "$AWS_REGION" \
+          | docker login --username AWS --password-stdin "$REGISTRY"
+      - name: Build and push image
+        run: |
+          REGISTRY="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+          NEW_IMAGE="${REGISTRY}/${IMAGE}:latest"
+          WITH_TAG="${REGISTRY}/${IMAGE}:${GITHUB_SHA}"
+
+          docker build -t "${NEW_IMAGE}" .
+          docker tag "${NEW_IMAGE}" "${WITH_TAG}"
+
+          docker push "${WITH_TAG}"
+          docker push "${NEW_IMAGE}"
+
+          echo "Published ${WITH_TAG}"

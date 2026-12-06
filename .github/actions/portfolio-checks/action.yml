@@ -1,0 +1,23 @@
+name: Portfolio checks
+description: Scan Git history for secrets and check the React portfolio
+
+runs:
+  using: composite
+  steps:
+    - name: Scan Git history for secrets
+      shell: bash
+      run: |
+        docker run --rm \
+          --volume "${GITHUB_WORKSPACE}:/repo:ro" \
+          --env GIT_CONFIG_COUNT=1 \
+          --env GIT_CONFIG_KEY_0=safe.directory \
+          --env GIT_CONFIG_VALUE_0=/repo \
+          ghcr.io/gitleaks/gitleaks:v8.30.1 git --redact --log-opts=--all /repo
+    - name: Lint React and TypeScript
+      shell: bash
+      working-directory: portfolio
+      run: pnpm run lint
+    - name: Audit dependencies
+      shell: bash
+      working-directory: portfolio
+      run: pnpm audit --audit-level high
