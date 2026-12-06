@@ -1,4 +1,3 @@
-import ScrollCue from "./ScrollCue"
 
 interface Exp {
     company: string;
@@ -76,7 +75,6 @@ export default function ResumeHeader() {
 					))}
 				</section>
 			</div>
-			{/* <ScrollCue href="#projects">Scroll down for projects</ScrollCue> */}
 		</header>
 	)
 }

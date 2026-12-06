@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react'
-import ScrollCue from './ScrollCue'
 
 const modules = import.meta.glob<{ default: ComponentType }>('../blogposts/**/*.tsx', {
 	eager: true,
@@ -53,7 +52,6 @@ export default function Blog() {
 					</>
 				)}
 			</div>
-			{/* <ScrollCue href="#overview" direction="up">Back to top</ScrollCue> */}
 		</section>
 	)
 }
