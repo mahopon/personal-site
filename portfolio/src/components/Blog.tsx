@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router'
 
 const modules = import.meta.glob<{ default: ComponentType }>('../blogposts/**/*.tsx', {
 	eager: true,
@@ -23,7 +24,9 @@ for (const post of posts) {
 const folders = [...postsByFolder].sort(([a], [b]) => a.localeCompare(b))
 
 export default function Blog() {
-	const slug = new URLSearchParams(window.location.search).get('post')
+	const { '*': postPath } = useParams()
+	const [searchParams] = useSearchParams()
+	const slug = postPath || searchParams.get('post')
 	const Post = posts.find((post) => post.slug === slug)?.Component
 
 	return (
@@ -38,7 +41,7 @@ export default function Blog() {
 								<ul>
 									{group.map((post) => (
 										<li key={post.slug}>
-											<a href={`?post=${encodeURIComponent(post.slug)}#blog`}>{post.title}</a>
+											<Link to={`/blog/${post.slug.split('/').map(encodeURIComponent).join('/')}`}>{post.title}</Link>
 										</li>
 									))}
 								</ul>
@@ -47,7 +50,7 @@ export default function Blog() {
 					) : <p>No posts yet.</p>
 				) : (
 					<>
-						<a href="?#blog">All posts</a>
+						<Link to="/blog">All posts</Link>
 						{Post ? <Post /> : <p>Post not found.</p>}
 					</>
 				)}

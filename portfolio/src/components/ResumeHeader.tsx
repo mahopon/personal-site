@@ -1,4 +1,6 @@
 
+import { Link } from 'react-router'
+
 interface Exp {
     company: string;
     position: string;
@@ -64,16 +66,32 @@ export default function ResumeHeader() {
 						</div>
 					</div>
 				</div>
-				<section className="resume-experience">
-					{EXPERIENCE.map((exp) => (
-						<div key={exp.company} className="resume-experience-entry">
-							<h3>{exp.company}</h3>
-							<p><strong>{exp.position}</strong></p>
-							<p>{exp.techstack.join(", ")}</p>
-							<p>{exp.startPeriod} – {exp.present ? "Present" : exp.endPeriod}</p>
+				<div className="resume-overview-details">
+					<section aria-labelledby="experience-heading">
+						<h2 id="experience-heading">Experience</h2>
+						<div className="resume-experience">
+							{EXPERIENCE.map((exp) => (
+								<div key={exp.company} className="resume-experience-entry">
+									<h3>{exp.company}</h3>
+									<p><strong>{exp.position}</strong></p>
+									<p>{exp.techstack.join(", ")}</p>
+									<p>{exp.startPeriod} – {exp.present ? "Present" : exp.endPeriod}</p>
+								</div>
+							))}
 						</div>
-					))}
-				</section>
+					</section>
+					<section className="resume-featured-project" aria-labelledby="featured-project-heading">
+						<h2 id="featured-project-heading">Featured project</h2>
+						<div className="resume-featured-project-card">
+							<div className="resume-featured-project-image" aria-hidden="true" />
+							<p>Project to be added.</p>
+						</div>
+					</section>
+				</div>
+			</div>
+			<div className="resume-overview-actions">
+				<Link to="/projects">View projects</Link>
+				<Link to="/blog">Read the blog</Link>
 			</div>
 		</header>
 	)
