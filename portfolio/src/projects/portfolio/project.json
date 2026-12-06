@@ -19,8 +19,8 @@
 		"caption": "The portfolio’s Projects page on desktop."
 	},
 	"screenshots": [{
-        "src": "https://images.tcyao.com/projects/portfolio/portfolio-pipeline.jpg"
-        "alt": "Pipeline diagram for Portfolio project"
+        "src": "https://images.tcyao.com/projects/portfolio/portfolio-pipeline.jpg",
+        "alt": "Pipeline diagram for Portfolio project",
         "caption": "GH Actions pipeline diagram"
     }]
 }
