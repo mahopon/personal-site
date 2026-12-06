@@ -8,7 +8,7 @@ export default function Projects() {
 				<h3>Project Name</h3>
 				<p>Describe what you built and which tools you used.</p>
 			</div>
-			<ScrollCue href="#education">Scroll down for education</ScrollCue>
+			{/* <ScrollCue href="#education">Scroll down for education</ScrollCue> */}
 		</section>
 	)
 }

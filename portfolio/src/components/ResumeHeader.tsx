@@ -6,6 +6,7 @@ interface Exp {
     startPeriod: string;
     endPeriod?: string;
     present: boolean;
+    techstack: string[];
 }
 export default function ResumeHeader() {
     const EXPERIENCE: Exp[] = [
@@ -13,21 +14,24 @@ export default function ResumeHeader() {
             company: "GovTech",
             position: "Systems Engineer Intern",
             startPeriod: "June 2026",
-            present: true
+            present: true,
+            techstack: ["Terraform", "Ansible", "AWS", "GitLab CI"]
         },
         {
             company: "ST Engineering",
             position: "Full-stack SWE Intern",
             startPeriod: "Jan 2026",
             endPeriod: "May 2026",
-            present: false
+            present: false,
+            techstack: ["Express.js", "FastAPI", "React", "LangChain", "Docker"]
         },
         {
             company: "Emplity",
             position: "Full-stack SWE Intern",
             startPeriod: "May 2025",
             endPeriod: "Aug 2025",
-            present: false
+            present: false,
+            techstack: ["Django", "React", "LangChain"]
         }
     ]
 	return (
@@ -39,10 +43,12 @@ export default function ResumeHeader() {
 						src="https://images.tcyao.com/portrait.jpg"
 					/>
 					<div>
-						<h1>Tan Chong Yao</h1>
-					    <p>BComp. Computer Science</p>
-					    <p>Nanyang Technological University (NTU)</p>
-						<p>Backend & Platforms</p>
+                        <div className="resume-personal-details">
+                            <p id="hi">Hi, I'm <strong>Chong Yao</strong></p>
+                            <p>Nanyang Technological University (NTU)</p>
+                            <p>B.Comp. Computer Science</p>
+                            <p>Backend, DevOps, Platforms</p>
+                        </div>
 						<div className="resume-contact">
 							<a href="mailto:tan.cy01@outlook.com" aria-label="Email Tan Chong Yao">
 								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -62,16 +68,15 @@ export default function ResumeHeader() {
 				<section className="resume-experience">
 					{EXPERIENCE.map((exp) => (
 						<div key={exp.company} className="resume-experience-entry">
-							<div>
-								<h3>{exp.company}</h3>
-								<p>{exp.startPeriod} – {exp.present ? "Present" : exp.endPeriod}</p>
-							</div>
+							<h3>{exp.company}</h3>
 							<p><strong>{exp.position}</strong></p>
+							<p>{exp.techstack.join(", ")}</p>
+							<p>{exp.startPeriod} – {exp.present ? "Present" : exp.endPeriod}</p>
 						</div>
 					))}
 				</section>
 			</div>
-			<ScrollCue href="#projects">Scroll down for projects</ScrollCue>
+			{/* <ScrollCue href="#projects">Scroll down for projects</ScrollCue> */}
 		</header>
 	)
 }

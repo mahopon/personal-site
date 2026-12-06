@@ -53,7 +53,7 @@ export default function Blog() {
 					</>
 				)}
 			</div>
-			<ScrollCue href="#overview" direction="up">Back to top</ScrollCue>
+			{/* <ScrollCue href="#overview" direction="up">Back to top</ScrollCue> */}
 		</section>
 	)
 }
