@@ -25,7 +25,7 @@ function App() {
 				{pageTitle && <h1 className="resume-page-title">{pageTitle}</h1>}
 				<Routes>
 					<Route path="/" element={legacyPost ? <Navigate to={`/blog${search}`} replace /> : <ResumeHeader />} />
-					<Route path="/projects" element={<Projects />} />
+					<Route path="/projects/:slug?" element={<Projects />} />
 					<Route path="/blog/*" element={<Blog />} />
 					<Route path="*" element={
 						<section>

@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router'
+import { featuredProject } from '../projectCatalog'
 
 interface Exp {
     company: string;
@@ -80,13 +81,20 @@ export default function ResumeHeader() {
 							))}
 						</div>
 					</section>
-					<section className="resume-featured-project" aria-labelledby="featured-project-heading">
-						<h2 id="featured-project-heading">Featured project</h2>
-						<div className="resume-featured-project-card">
-							<div className="resume-featured-project-image" aria-hidden="true" />
-							<p>Project to be added.</p>
-						</div>
-					</section>
+					{featuredProject && (
+						<section className="resume-featured-project" aria-labelledby="featured-project-heading">
+							<h2 id="featured-project-heading">Featured project</h2>
+							<div className="resume-featured-project-card">
+								{featuredProject.screenshots[0] && (
+									<Link to={featuredProject.href} aria-label={`View ${featuredProject.title}`}>
+										<img className="project-screenshot" {...featuredProject.screenshots[0]} />
+									</Link>
+								)}
+								<h3><Link to={featuredProject.href}>{featuredProject.title}</Link></h3>
+								<p>{featuredProject.summary}</p>
+							</div>
+						</section>
+					)}
 				</div>
 			</div>
 			<div className="resume-overview-actions">

@@ -1,0 +1,21 @@
+{
+	"title": "Portfolio and technical blog",
+	"summary": "A personal portfolio and technical blog built with React and Vite.",
+	"tech": [
+		"React",
+		"TypeScript",
+		"Vite",
+		"Python"
+	],
+	"featured": true,
+	"writeUp": [
+		"The portfolio brings together my work experience, project write-ups, and technical notes on topics such as AWS and public key infrastructure.",
+		"I write the blog posts in Markdown. A Python CLI converts them to React components, and Vite discovers them when it builds the site. Project entries live in individual folders with their write-ups and screenshots."
+	],
+	"screenshots": [
+		{
+			"file": "projects.jpg",
+			"alt": "Desktop view of the portfolio Projects page"
+		}
+	]
+}

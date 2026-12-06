@@ -73,3 +73,31 @@ export default defineConfig([
 ])
 
 ```
+
+## Adding projects
+
+Create `src/projects/<slug>/project.json` and put the screenshots in the same
+folder. The folder name becomes the URL segment in `/projects/<slug>`.
+
+```json
+{
+	"title": "Project title",
+	"summary": "A short introduction for the project list and homepage.",
+	"tech": ["TypeScript", "Docker"],
+	"featured": true,
+	"writeUp": [
+		"Explain the problem you were solving.",
+		"Describe what you built and the outcome."
+	],
+	"screenshots": [
+		{ "file": "dashboard.webp", "alt": "Dashboard showing recent deployments" }
+	]
+}
+```
+
+Each write-up entry is a plain-text paragraph. `tech`, `featured`, and
+`screenshots` are optional. List screenshots in display order with paths
+relative to the project folder. The first one doubles as the homepage image.
+Set `featured: true` on the project to highlight and remove the flag from the
+previous one. If several projects are marked featured, the first by title
+appears on the homepage.

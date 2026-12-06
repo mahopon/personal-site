@@ -261,12 +261,69 @@ main > section {
 	border-radius: 0.5rem;
 }
 
-.resume-featured-project-image {
-	aspect-ratio: 5 / 4;
-	margin-bottom: 1rem;
-	border: 1px dashed #666;
+.project-screenshot {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-block: 1rem;
 	border-radius: 0.25rem;
+}
+
+.project-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+	gap: 1.25rem;
+}
+
+.project-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid #555;
+	border-radius: 0.5rem;
 	background: #1c1c1c;
+	color: inherit;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+	border-color: #bdbdbd;
+}
+
+.project-card:hover h2,
+.project-card:focus-visible h2 {
+	text-decoration: underline;
+}
+
+.project-card-image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: top;
+	border-bottom: 1px solid #555;
+}
+
+.project-card-content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1rem;
+}
+
+.project-card-content h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 1.125rem;
+}
+
+.project-card-tech {
+	margin-top: auto;
+	padding-top: 0.5rem;
+	color: #bdbdbd;
+	font-size: 0.875rem;
 }
 
 @media (min-width: 52rem) {
