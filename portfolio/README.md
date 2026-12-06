@@ -76,8 +76,9 @@ export default defineConfig([
 
 ## Adding projects
 
-Create `src/projects/<slug>/project.json` and put the screenshots in the same
-folder. The folder name becomes the URL segment in `/projects/<slug>`.
+Create `src/projects/<slug>/project.json`. The folder name becomes the URL
+segment in `/projects/<slug>`. Upload screenshots to R2 and add their public
+HTTPS URLs to the JSON.
 
 ```json
 {
@@ -89,15 +90,21 @@ folder. The folder name becomes the URL segment in `/projects/<slug>`.
 		"Explain the problem you were solving.",
 		"Describe what you built and the outcome."
 	],
+	"previewScreenshot": { "src": "https://images.example.com/preview.webp", "alt": "Deployment dashboard overview" },
 	"screenshots": [
-		{ "file": "dashboard.webp", "alt": "Dashboard showing recent deployments" }
+		{ "src": "https://images.example.com/dashboard.webp", "alt": "Dashboard showing recent deployments" }
 	]
 }
 ```
 
-Each write-up entry is a plain-text paragraph. `tech`, `featured`, and
-`screenshots` are optional. List screenshots in display order with paths
-relative to the project folder. The first one doubles as the homepage image.
+Each write-up entry is a plain-text paragraph. `tech`, `featured`,
+`previewScreenshot`, and `screenshots` are optional. The preview appears on
+the project card and, for the featured project, on the homepage. The project
+detail page gallery opens on the preview. Select a thumbnail below the image
+to view another screenshot. If the preview is omitted or `null`, the first
+detail screenshot serves as the preview when available.
+Both preview and detail screenshots accept an optional `caption` for the
+short text below the image. The caption defaults to the image’s `alt` text.
 Set `featured: true` on the project to highlight and remove the flag from the
 previous one. If several projects are marked featured, the first by title
 appears on the homepage.

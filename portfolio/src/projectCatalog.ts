@@ -1,10 +1,17 @@
+export interface ProjectScreenshot {
+	src: string
+	alt: string
+	caption?: string
+}
+
 interface ProjectMetadata {
 	title: string
 	summary: string
 	tech?: string[]
 	featured?: boolean
 	writeUp: string[]
-	screenshots?: { file: string; alt: string }[]
+	previewScreenshot?: ProjectScreenshot | null
+	screenshots?: ProjectScreenshot[]
 }
 
 const metadata = import.meta.glob<ProjectMetadata>('./projects/*/project.json', {
@@ -12,22 +19,15 @@ const metadata = import.meta.glob<ProjectMetadata>('./projects/*/project.json', 
 	import: 'default',
 })
 
-const images = import.meta.glob<string>('./projects/*/**/*.{avif,gif,jpeg,jpg,png,webp}', {
-	eager: true,
-	import: 'default',
-	query: '?url',
-})
-
 export const projects = Object.entries(metadata).map(([path, project]) => {
-	const folder = path.slice(0, -'/project.json'.length)
-	const slug = folder.slice('./projects/'.length)
-	const screenshots = (project.screenshots ?? []).map(({ file, alt }) => {
-		const src = images[`${folder}/${file}`]
-		if (!src) throw new Error(`Missing screenshot "${file}" for project "${slug}"`)
-		return { src, alt }
-	})
-
-	return { ...project, slug, href: `/projects/${encodeURIComponent(slug)}`, screenshots }
+	const slug = path.slice('./projects/'.length, -'/project.json'.length)
+	return {
+		...project,
+		slug,
+		href: `/projects/${encodeURIComponent(slug)}`,
+		previewScreenshot: project.previewScreenshot ?? project.screenshots?.[0],
+		screenshots: project.screenshots ?? [],
+	}
 }).sort((a, b) => a.title.localeCompare(b.title) || a.slug.localeCompare(b.slug))
 
 export const featuredProject = projects.find((project) => project.featured)

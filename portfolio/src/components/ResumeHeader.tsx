@@ -85,10 +85,13 @@ export default function ResumeHeader() {
 						<section className="resume-featured-project" aria-labelledby="featured-project-heading">
 							<h2 id="featured-project-heading">Featured project</h2>
 							<div className="resume-featured-project-card">
-								{featuredProject.screenshots[0] && (
-									<Link to={featuredProject.href} aria-label={`View ${featuredProject.title}`}>
-										<img className="project-screenshot" {...featuredProject.screenshots[0]} />
-									</Link>
+								{featuredProject.previewScreenshot && (
+									<figure className="project-figure">
+										<Link to={featuredProject.href} aria-label={`View ${featuredProject.title}`}>
+											<img className="project-screenshot" src={featuredProject.previewScreenshot.src} alt={featuredProject.previewScreenshot.alt} />
+										</Link>
+										<figcaption>{featuredProject.previewScreenshot.caption ?? featuredProject.previewScreenshot.alt}</figcaption>
+									</figure>
 								)}
 								<h3><Link to={featuredProject.href}>{featuredProject.title}</Link></h3>
 								<p>{featuredProject.summary}</p>

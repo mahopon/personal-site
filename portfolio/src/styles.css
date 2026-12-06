@@ -45,6 +45,7 @@ p {
 }
 
 a {
+	color: LinkText;
 	text-decoration: none;
 }
 
@@ -189,7 +190,7 @@ main > section {
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 0.75rem;
-	margin-top: 2rem;
+	margin-top: clamp(3rem, 5vw, 4rem);
 }
 
 .resume-overview-actions a {
@@ -261,11 +262,84 @@ main > section {
 	border-radius: 0.5rem;
 }
 
+.resume-featured-project-card h3 a,
+.project-card-content h2,
+.project-detail-title,
+.project-detail-tech,
+.project-back-link {
+	color: #a3a3a3;
+}
+
+.project-detail-tech {
+	margin-bottom: 0.75rem;
+	font-size: 0.875rem;
+}
+
+.project-figure {
+	margin: 1rem 0;
+}
+
+.project-figure figcaption {
+	margin-top: 0.375rem;
+	color: #bdbdbd;
+	font-size: 0.875rem;
+}
+
+.project-gallery {
+	max-width: 54rem;
+}
+
+.project-gallery-image {
+	aspect-ratio: 16 / 9;
+	background: var(--site-bar-background);
+	border: 1px solid #555;
+	border-radius: 0.5rem;
+	overflow: hidden;
+}
+
+.project-gallery-image img,
+.project-gallery-thumbnails img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.project-gallery-thumbnails {
+	display: flex;
+	gap: 0.5rem;
+	overflow-x: auto;
+	padding: 0.25rem;
+}
+
+.project-gallery-thumbnails button {
+	flex: 0 0 6rem;
+	aspect-ratio: 16 / 9;
+	padding: 0;
+	background: var(--site-bar-background);
+	border: 2px solid #555;
+	border-radius: 0.25rem;
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.project-gallery-thumbnails button[aria-pressed="true"],
+.project-gallery-thumbnails button:focus-visible {
+	border-color: white;
+}
+
+.project-card-figure {
+	margin: 0;
+}
+
+.project-card-figure figcaption {
+	padding-inline: 1rem;
+}
+
 .project-screenshot {
 	display: block;
 	max-width: 100%;
 	height: auto;
-	margin-block: 1rem;
 	border-radius: 0.25rem;
 }
 

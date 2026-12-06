@@ -10,12 +10,12 @@
 	"featured": true,
 	"writeUp": [
 		"The portfolio brings together my work experience, project write-ups, and technical notes on topics such as AWS and public key infrastructure.",
-		"I write the blog posts in Markdown. A Python CLI converts them to React components, and Vite discovers them when it builds the site. Project entries live in individual folders with their write-ups and screenshots."
+		"I write the blog posts in Markdown. A Python CLI converts them to React components, and Vite discovers them when it builds the site. Each project has a JSON file with its write-up and screenshot URLs."
 	],
-	"screenshots": [
-		{
-			"file": "projects.jpg",
-			"alt": "Desktop view of the portfolio Projects page"
-		}
-	]
+	"previewScreenshot": {
+		"src": "https://images.tcyao.com/projects/portfolio/preview.jpg",
+		"alt": "Desktop view of the portfolio Projects page",
+		"caption": "The portfolio’s Projects page on desktop."
+	},
+	"screenshots": []
 }
