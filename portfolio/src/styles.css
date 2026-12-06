@@ -35,6 +35,10 @@ p {
   margin: 0;
 }
 
+a {
+	text-decoration: none;
+}
+
 h2 {
   margin: 0 0 0.75rem;
   padding-bottom: 0.25rem;
@@ -207,12 +211,6 @@ main > section {
 	margin-top: 1rem;
 	padding: 0.5rem;
 	color: inherit;
-	text-decoration: none;
-}
-
-.scroll-cue:hover p,
-.scroll-cue:focus-visible p {
-	text-decoration: underline;
 }
 
 .scroll-cue-chevrons {
