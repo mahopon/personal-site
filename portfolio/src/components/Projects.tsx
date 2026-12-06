@@ -77,12 +77,12 @@ export default function Projects() {
 				<div className="project-grid">
 					{projects.map((entry) => (
 						<Link key={entry.slug} to={entry.href} className="project-card">
-							{entry.previewScreenshot && (
+							{entry.previewScreenshot ? (
 								<figure className="project-figure project-card-figure">
 									<img className="project-card-image" src={entry.previewScreenshot.src} alt={entry.previewScreenshot.alt} loading="lazy" />
 									<figcaption>{entry.previewScreenshot.caption ?? entry.previewScreenshot.alt}</figcaption>
 								</figure>
-							)}
+							) : <div className="project-card-image project-card-placeholder">No screenshot available</div>}
 							<div className="project-card-content">
 								<h2>{entry.title}</h2>
 								<p>{entry.summary}</p>

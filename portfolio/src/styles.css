@@ -404,6 +404,17 @@ main > section {
 	border-bottom: 1px solid #555;
 }
 
+.project-card-placeholder {
+	box-sizing: border-box;
+	display: grid;
+	place-items: center;
+	padding: 1rem;
+	background: var(--site-bar-background);
+	color: #bdbdbd;
+	font-size: 0.875rem;
+	text-align: center;
+}
+
 .project-card-content {
 	display: flex;
 	flex: 1;

@@ -1,0 +1,7 @@
+{
+	"title": "node-email-service",
+	"summary": "An email service built with Node.js.",
+	"codeURL": "https://github.com/mahopon/node-email-service",
+	"tech": ["Node.js"],
+	"writeUp": []
+}
