@@ -144,6 +144,10 @@ main > section {
   /* scroll-snap-stop: always; */
 }
 
+.resume-page-title {
+	padding-top: 2rem;
+}
+
 .resume-contact {
   display: flex;
   align-items: center;

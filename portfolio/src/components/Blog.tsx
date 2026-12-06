@@ -32,7 +32,6 @@ export default function Blog() {
 	return (
 		<section id="blog" className="resume-section">
 			<div>
-				<h2>Blog</h2>
 				{slug === null ? (
 					posts.length ? (
 						folders.map(([folder, group]) => (
