@@ -3,8 +3,14 @@ name: Portfolio
 on:
   push:
     branches: [main]
+    paths:
+      - "./artefacts/**"
+      - "./portfolio/**"
   pull_request:
     branches: [main]
+    paths:
+      - "./artefacts/**"
+      - "./portfolio/**"
   workflow_dispatch:
 
 permissions:

@@ -55,3 +55,7 @@ steps:
 ```
 
 With your own inputs.
+
+## 3. Result
+
+As a result, short-lived credentials should be generated for the duration of the job. Outside of the job where credentails were generated, they are not applicable.
