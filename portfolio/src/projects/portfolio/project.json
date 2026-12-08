@@ -11,7 +11,8 @@
 	"featured": true,
 	"writeUp": [
 		"The portfolio brings together my work experience, project write-ups, and technical notes on topics such as AWS and public key infrastructure.",
-		"I write the blog posts in Markdown. A Python CLI converts them to React components, and Vite discovers them when it builds the site. Each project has a JSON file with its write-up and screenshot URLs."
+		"I write the blog posts in Markdown. A Python CLI converts them to React components, and Vite discovers them when it builds the site. Each project has a JSON file with its write-up and screenshot URLs.",
+        "Whenever I push to GitHub, SonarQube and secrets check run first. After clearing these, it runs the Python CLI to convert the markdown artefacts into TSX files for display, before building the react project into deployable artefacts behind NGINX. From there, OIDC authenticates with AWS and pushes to ECR using IAM Roles Anywhere. Finally, a systemd timer runs on my VPS to get credentials using the same mechanism and pulls the latest image."
 	],
 	"previewScreenshot": {
 		"src": "https://images.tcyao.com/projects/portfolio/preview.jpg",
