@@ -6,7 +6,7 @@ I was setting up OIDC with AWS on GitHub Actions (GHA) to allow short-lived cred
 
 The goal is to learn and make use of GHA which is commonly used for personal projects and gain experience with it, so I have experience with more than just GitLab CI.
 
-## Setup
+## 1. Setup
 
 Setting up OIDC with GHA is similar to GitLab CI. The biggest difference in setting up GHA as compared to GitLab CI lies in the fact that is that GHA forms the sub claim differently.
 
@@ -34,3 +34,24 @@ This mainly affects the trust policy of the assumed role, namely:
             "Action": "sts:AssumeRoleWithWebIdentity"
         }
 ```
+
+## 2. Using OIDC in GHA
+
+In GHA (.github/workflows/xxx.yml), add the following permissions either at top-level or in the job where you want to authenticate with OIDC
+```yaml
+permissions:
+    id-token: write
+```
+
+And use the job maintained by AWS:
+```yaml
+steps:
+- name: Configure AWS credentials
+  uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e
+  with:
+    role-to-assume: ${{ inputs.role-arn }}
+    aws-region: ${{ inputs.aws-region }}
+
+```
+
+With your own inputs.
