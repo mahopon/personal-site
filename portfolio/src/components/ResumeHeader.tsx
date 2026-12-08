@@ -101,7 +101,7 @@ export default function ResumeHeader() {
 				</div>
 			</div>
 			<div className="resume-overview-actions">
-				<a href="https://images.tcyao.com/personal-site/resume.pdf" download>Download resume</a>
+				<a href="https://images.tcyao.com/resume.pdf" download>Download resume</a>
 				<Link to="/projects">View projects</Link>
 				<Link to="/blog">Read the blog</Link>
 			</div>
