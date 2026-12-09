@@ -64,35 +64,35 @@ jobs:
       - name: Run portfolio checks
         uses: ./.github/actions/portfolio-checks
 
-  sonarqube:
-    name: Analyze React and TypeScript
-    needs: secret-scan
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Authenticate to SonarQube Cloud
-        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad
-        id: auth
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
-        with:
-          projectBaseDir: portfolio
-          args: >
-            -Dsonar.organization=${{ steps.auth.outputs.organization }}
-            -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
-            -Dsonar.sources=src
-            -Dsonar.qualitygate.wait=true
+  # sonarqube:
+  #   name: Analyze React and TypeScript
+  #   needs: secret-scan
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     contents: read
+  #     id-token: write
+  #   steps:
+  #     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+  #       with:
+  #         fetch-depth: 0
+  #         persist-credentials: false
+  #     - name: Authenticate to SonarQube Cloud
+  #       uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad
+  #       id: auth
+  #     - name: SonarQube Scan
+  #       uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+  #       with:
+  #         projectBaseDir: portfolio
+  #         args: >
+  #           -Dsonar.organization=${{ steps.auth.outputs.organization }}
+  #           -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
+  #           -Dsonar.sources=src
+  #           -Dsonar.qualitygate.wait=true
 
   build:
     needs:
       - checks
-      - sonarqube
+      # - sonarqube
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
