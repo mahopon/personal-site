@@ -6,11 +6,15 @@ on:
     paths:
       - "artefacts/**"
       - "portfolio/**"
+      - ".github/**"
+      - "Dockerfile"
   pull_request:
     branches: [main]
     paths:
       - "artefacts/**"
       - "portfolio/**"
+      - ".github/**"
+      - "Dockerfile"
   workflow_dispatch:
 
 permissions:
