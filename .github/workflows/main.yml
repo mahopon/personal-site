@@ -10,6 +10,7 @@ on:
       - "Dockerfile"
   pull_request:
     branches: [main]
+    types: [opened, synchronized, reopened]
     paths:
       - "artefacts/**"
       - "portfolio/**"
