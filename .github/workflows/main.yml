@@ -90,7 +90,9 @@ jobs:
             -Dsonar.qualitygate.wait=true
 
   build:
-    needs: checks
+    needs:
+      - checks
+      - sonarqube
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -126,7 +128,7 @@ jobs:
           overwrite: true
 
   push:
-    needs: [build, sonarqube]
+    needs: [build]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
