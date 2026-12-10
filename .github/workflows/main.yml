@@ -167,11 +167,16 @@ jobs:
           role-arn: ${{ env.ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Login to ECR
+        env:
+          DOCKER_CONFIG: ${{ runner.temp }}/portfolio-ecr
         run: |
+          mkdir -p "$DOCKER_CONFIG"
           REGISTRY="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
           aws ecr get-login-password --region "$AWS_REGION" \
           | docker login --username AWS --password-stdin "$REGISTRY"
       - name: Push image
+        env:
+          DOCKER_CONFIG: ${{ runner.temp }}/portfolio-ecr
         run: |
           REGISTRY="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
           NEW_IMAGE="${REGISTRY}/${IMAGE}:latest"
@@ -184,3 +189,8 @@ jobs:
           docker push "${NEW_IMAGE}"
 
           echo "Published ${WITH_TAG}"
+      - name: Clean up Docker config.json
+        if: ${{ always() }}
+        env:
+          DOCKER_CONFIG: ${{ runner.temp }}/portfolio-ecr
+        run: rm -f -- "$DOCKER_CONFIG/config.json"
