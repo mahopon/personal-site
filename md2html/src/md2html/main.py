@@ -50,15 +50,11 @@ def parser() -> ArgumentParser:
 
 
 def main() -> None:
-    argparser = parser()
-    args = argparser.parse_args()
-    path = args.path
-    output = args.output
-
-    paths = TargetPaths(path, output)
-    converted = paths.walk_convert()
-    for k, v in converted.items():
-        paths.write(k, render(body=v))
+	args = parser().parse_args()
+	paths = TargetPaths(args.path, args.output)
+	for relative_path, body in paths.walk_convert().items():
+		if body.strip():
+			paths.write(relative_path, render(body=body))
 
 
 if __name__ == "__main__":
