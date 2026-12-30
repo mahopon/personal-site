@@ -1,0 +1,12 @@
+{
+	"title": "Homelab",
+	"summary": "A single-host Proxmox homelab with Ansible-managed monitoring.",
+	"tech": ["Proxmox VE", "LXC", "Ansible", "OpenTelemetry Collector", "Prometheus"],
+	"writeUp": [
+		"I rebuilt my homelab from scratch on a single Oumax N150 running Proxmox VE. I use LXC containers for isolated Linux userspace environments.",
+		"I created a reusable LXC template with a dedicated Ansible service account and password-based login so Ansible can configure new containers cloned from the template.",
+		"For the initial monitoring setup, I wrote an Ansible role that installs the Prometheus binaries on one host and deploys an OpenTelemetry Collector to each monitored host. The local collectors forward metrics to a central OpenTelemetry Collector, which exposes them for Prometheus to scrape.",
+		"Next, I plan to write Ansible roles for Loki, Tempo, and Grafana, and harden the Debian-based Proxmox host and RHEL 9 virtual machines.",
+		"I also plan to add service discovery so telemetry components can find each other when DHCP assigns a new IP address, for example after a network outage. If the central OpenTelemetry Collector moves to a new address, clients configured with its old IP can no longer reach it, interrupting the flow of metrics, logs, and traces."
+	]
+}
