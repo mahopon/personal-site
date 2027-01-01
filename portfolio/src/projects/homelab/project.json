@@ -2,11 +2,41 @@
 	"title": "Homelab",
 	"summary": "A single-host Proxmox homelab with Ansible-managed monitoring.",
 	"tech": ["Proxmox VE", "LXC", "Ansible", "OpenTelemetry Collector", "Prometheus"],
-	"writeUp": [
-		"I rebuilt my homelab from scratch on a single Oumax N150 running Proxmox VE. I use LXC containers for isolated Linux userspace environments.",
-		"I created a reusable LXC template with a dedicated Ansible service account and password-based login so Ansible can configure new containers cloned from the template.",
-		"For the initial monitoring setup, I wrote an Ansible role that installs the Prometheus binaries on one host and deploys an OpenTelemetry Collector to each monitored host. The local collectors forward metrics to a central OpenTelemetry Collector, which exposes them for Prometheus to scrape.",
-		"Next, I plan to write Ansible roles for Loki, Tempo, and Grafana, and harden the Debian-based Proxmox host and RHEL 9 virtual machines.",
-		"I also plan to add service discovery so telemetry components can find each other when DHCP assigns a new IP address, for example after a network outage. If the central OpenTelemetry Collector moves to a new address, clients configured with its old IP can no longer reach it, interrupting the flow of metrics, logs, and traces."
+	"tabs": [
+		{
+			"label": "Hardware",
+			"flow": true,
+			"steps": [
+				{ "title": "Oumax N150", "detail": "A single mini PC hosts the lab." },
+				{ "title": "Proxmox VE", "detail": "The Debian-based host runs and manages the lab’s containers." },
+				{ "title": "LXC containers", "detail": "Each container runs an isolated Linux userspace." }
+			]
+		},
+		{
+			"label": "Automation",
+			"flow": true,
+			"steps": [
+				{ "title": "Prepare a template", "detail": "Add a dedicated Ansible service account with password-based login to a reusable LXC template." },
+				{ "title": "Clone a container", "detail": "Create new containers from the same starting configuration." },
+				{ "title": "Configure with Ansible", "detail": "Connect with the service account to configure each new container." }
+			]
+		},
+		{
+			"label": "Monitoring",
+			"flow": true,
+			"steps": [
+				{ "title": "Host collectors", "detail": "The Ansible monitoring role deploys an OpenTelemetry Collector to each monitored host. These collectors forward metrics to the central collector." },
+				{ "title": "Central collector", "detail": "Receives metrics from the hosts and exposes them for scraping." },
+				{ "title": "Prometheus", "detail": "The role installs Prometheus on one host. Prometheus scrapes the central collector." }
+			]
+		},
+		{
+			"label": "Roadmap",
+			"steps": [
+				{ "title": "Telemetry and dashboards", "detail": "Write Ansible roles for Loki, Tempo, and Grafana." },
+				{ "title": "Host hardening", "detail": "Harden the Debian-based Proxmox host and RHEL 9 virtual machines." },
+				{ "title": "Service discovery", "detail": "Keep telemetry flowing when DHCP changes the central collector’s IP address after a network outage." }
+			]
+		}
 	]
 }

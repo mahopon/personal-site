@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { projects, type ProjectScreenshot } from '../projectCatalog'
+import ProjectTabs from './ProjectTabs'
 
 function ProjectGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
 	const [selectedIndex, setSelectedIndex] = useState(0)
@@ -43,7 +44,7 @@ export default function Projects() {
 
 		return (
 			<section className="resume-section">
-				<div>
+				<div className="project-detail">
 					<Link to="/projects" className="project-back-link">
 						<span aria-hidden="true">←</span> All projects
 					</Link>
@@ -62,7 +63,8 @@ export default function Projects() {
 							</div>
 							{project.tech?.length ? <p className="project-detail-tech">{project.tech.join(' · ')}</p> : null}
 							<p>{project.summary}</p>
-							{project.writeUp.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+								{project.writeUp?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+								{!!project.tabs?.length && <ProjectTabs key={project.slug} label={project.title} tabs={project.tabs} />}
 							{!!screenshots?.length && <ProjectGallery key={project.slug} screenshots={screenshots} />}
 						</article>
 					) : <h1>Project not found</h1>}

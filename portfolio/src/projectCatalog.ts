@@ -4,13 +4,20 @@ export interface ProjectScreenshot {
 	caption?: string
 }
 
+export interface ProjectTab {
+	label: string
+	flow?: boolean
+	steps: { title: string; detail: string }[]
+}
+
 interface ProjectMetadata {
 	title: string
 	summary: string
 	codeURL?: string
 	tech?: string[]
 	featured?: boolean
-	writeUp: string[]
+	writeUp?: string[]
+	tabs?: ProjectTab[]
 	previewScreenshot?: ProjectScreenshot | null
 	screenshots?: ProjectScreenshot[]
 }
